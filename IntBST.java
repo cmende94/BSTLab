@@ -82,7 +82,16 @@ public class IntBST {
     //   4. After the loop, return false (you fell off the tree at null).
     // Hint: it is insert's walk, but you never add a node.
     public boolean contains(int x) {
-        // TODO
+        TreeNode current = root;
+        while(current != null){
+            if(x == current.item){
+                return true;
+            } else if (x < current.item){
+                current = current.left;
+            } else {
+                current = current.right;
+            }
+        }
         return false;
     }
 
@@ -92,8 +101,14 @@ public class IntBST {
     //   3. Loop while current.left is not null: move current to current.left.
     //   4. Return current.item (the node with nothing to its left).
     public int min() {
-        // TODO
-        return -1;
+        TreeNode current = root;
+        if(root == null){
+            throw new IllegalStateException("empty tree");
+        }
+        while(current.left != null){
+            current = current.left;
+        }
+        return current.item;
     }
 
     // Step 3: max, the biggest item in the tree.
@@ -103,8 +118,14 @@ public class IntBST {
     //   3. Loop while current.right is not null: move current to current.right.
     //   4. Return current.item.
     public int max() {
-        // TODO
-        return -1;
+        TreeNode current = root;
+        if(root == null){
+            throw new IllegalStateException("empty tree");
+        }
+        while(current.right != null){
+            current = current.right;
+        }
+        return current.item;
     }
 
     // Step 4: size, how many items are in the tree.
@@ -120,7 +141,10 @@ public class IntBST {
     //        + size(node.left)   (everything on the left)
     //        + size(node.right)  (everything on the right).
     private int size(TreeNode node) {
-        // TODO
-        return -1;
+        if(node == null){
+            return 0;
+        } else {
+            return 1 + size(node.left) + size(node.right);
+        }
     }
 }
